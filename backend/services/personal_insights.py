@@ -236,8 +236,7 @@ class PersonalInsightsService:
             
             summary_result = await summarization_service.summarize(
                 personal_transcript,
-                max_length=150,  # Shorter summary for personal context
-                min_length=30
+                max_length=150  # Shorter summary for personal context
             )
 
             # Extract summary text from result

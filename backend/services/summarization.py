@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 class SummarizationService:
     def __init__(self):
-        model_name = "facebook/bart-large-cnn"
+        model_name = "sshleifer/distilbart-cnn-12-6"
         logger.info(f"Loading summarization model: {model_name}")
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name)

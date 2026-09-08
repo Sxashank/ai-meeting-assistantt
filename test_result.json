@@ -1,0 +1,167 @@
+{
+  "meeting_id": "a27fbf4b-fb80-438d-a406-a5b444e94043",
+  "filename": "sample (2).mp3",
+  "transcription": {
+    "full_text": " Good morning team let's quickly review the project status. First development updates, John please go ahead. Sure the back in API integration is almost complete. I will finish authentication and testing by Thursday evening. After that I will deploy it straight to the staging server. Great what about the user interface work, sir. The dashboard is ready. I'll implement the new layout and responsive changes by Friday afternoon. I'll plan to update the color theme based on the client's feedback. Perfect action items are here. John will complete back end integration by Thursday and Sara will finish UI updates by Friday. Our next meeting will be on Monday at 10 a.m. Thanks everyone.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 6.0,
+        "text": "Good morning team let's quickly review the project status. First development updates, John please go ahead.",
+        "speaker": "SPEAKER_01"
+      },
+      {
+        "start": 6.0,
+        "end": 12.0,
+        "text": "Sure the back in API integration is almost complete. I will finish authentication and testing by Thursday evening.",
+        "speaker": "SPEAKER_01"
+      },
+      {
+        "start": 12.0,
+        "end": 16.0,
+        "text": "After that I will deploy it straight to the staging server.",
+        "speaker": "SPEAKER_00"
+      },
+      {
+        "start": 16.0,
+        "end": 24.0,
+        "text": "Great what about the user interface work, sir. The dashboard is ready. I'll implement the new layout and responsive changes by Friday afternoon.",
+        "speaker": "SPEAKER_00"
+      },
+      {
+        "start": 24.0,
+        "end": 29.0,
+        "text": "I'll plan to update the color theme based on the client's feedback.",
+        "speaker": "SPEAKER_01"
+      },
+      {
+        "start": 29.0,
+        "end": 36.0,
+        "text": "Perfect action items are here. John will complete back end integration by Thursday and Sara will finish UI updates by Friday.",
+        "speaker": "SPEAKER_00"
+      },
+      {
+        "start": 36.0,
+        "end": 40.0,
+        "text": "Our next meeting will be on Monday at 10 a.m. Thanks everyone.",
+        "speaker": "SPEAKER_00"
+      }
+    ],
+    "language": "en"
+  },
+  "summary": {
+    "summary": " John will complete back end integration by Thursday and Sara will finish UI updates by Friday . Sara will update the color theme based on client's feedback . John will implement the new layout and responsive changes by Friday afternoon .",
+    "original_length": 685,
+    "summary_length": 238,
+    "compression_ratio": 2.88
+  },
+  "action_items": [
+    {
+      "task": "First development updates, John please go ahead.",
+      "assignee": "John",
+      "deadline": "No deadline specified",
+      "priority": "medium",
+      "context": "First development updates, John please go ahead.",
+      "confidence": 0.8
+    },
+    {
+      "task": "I will finish authentication and testing by Thursday evening.",
+      "assignee": "Unassigned",
+      "deadline": "Thursday",
+      "priority": "medium",
+      "context": "I will finish authentication and testing by Thursday evening.",
+      "confidence": 0.7
+    },
+    {
+      "task": "I'll implement the new layout and responsive changes by Friday afternoon.",
+      "assignee": "Unassigned",
+      "deadline": "Friday",
+      "priority": "medium",
+      "context": "I'll implement the new layout and responsive changes by Friday afternoon.",
+      "confidence": 0.7
+    },
+    {
+      "task": "John will complete back end integration by Thursday and Sara will finish UI updates by Friday.",
+      "assignee": "John and Sara",
+      "deadline": "Thursday",
+      "priority": "medium",
+      "context": "John will complete back end integration by Thursday and Sara will finish UI updates by Friday.",
+      "confidence": 1.0
+    },
+    {
+      "task": "Our next meeting will be on Monday at 10 a.m. Thanks everyone.",
+      "assignee": "Unassigned",
+      "deadline": "Monday",
+      "priority": "medium",
+      "context": "Our next meeting will be on Monday at 10 a.m. Thanks everyone.",
+      "confidence": 0.7
+    }
+  ],
+  "duration": 40.23,
+  "personal_insights": {
+    "name": "SHASHANK",
+    "personal_summary": "Summary for SHASHANK's involvement in the meeting:\n John please go ahead. I'll plan to update the color theme based on the client's feedback . Good morning team let's quickly review the project status .",
+    "personal_transcript": "Good morning team let's quickly review the project status. First development updates, John please go ahead. I'll plan to update the color theme based on the client's feedback.",
+    "personal_segments": [
+      {
+        "start": 0.0,
+        "end": 6.0,
+        "text": "Good morning team let's quickly review the project status. First development updates, John please go ahead.",
+        "speaker": "SPEAKER_01",
+        "match_reason": "name_mention"
+      },
+      {
+        "start": 24.0,
+        "end": 29.0,
+        "text": "I'll plan to update the color theme based on the client's feedback.",
+        "speaker": "SPEAKER_01",
+        "match_reason": "name_mention"
+      }
+    ],
+    "assigned_tasks": [
+      {
+        "task": "First development updates, John please go ahead.",
+        "assignee": "John",
+        "deadline": "No deadline specified",
+        "priority": "medium",
+        "context": "First development updates, John please go ahead.",
+        "confidence": 0.8
+      },
+      {
+        "task": "I will finish authentication and testing by Thursday evening.",
+        "assignee": "Unassigned",
+        "deadline": "Thursday",
+        "priority": "medium",
+        "context": "I will finish authentication and testing by Thursday evening.",
+        "confidence": 0.7
+      },
+      {
+        "task": "I'll implement the new layout and responsive changes by Friday afternoon.",
+        "assignee": "Unassigned",
+        "deadline": "Friday",
+        "priority": "medium",
+        "context": "I'll implement the new layout and responsive changes by Friday afternoon.",
+        "confidence": 0.7
+      },
+      {
+        "task": "John will complete back end integration by Thursday and Sara will finish UI updates by Friday.",
+        "assignee": "John and Sara",
+        "deadline": "Thursday",
+        "priority": "medium",
+        "context": "John will complete back end integration by Thursday and Sara will finish UI updates by Friday.",
+        "confidence": 1.0
+      },
+      {
+        "task": "Our next meeting will be on Monday at 10 a.m. Thanks everyone.",
+        "assignee": "Unassigned",
+        "deadline": "Monday",
+        "priority": "medium",
+        "context": "Our next meeting will be on Monday at 10 a.m. Thanks everyone.",
+        "confidence": 0.7
+      }
+    ],
+    "transcript_coverage": 2,
+    "action_items_count": 5
+  },
+  "mention_tracking": null
+}

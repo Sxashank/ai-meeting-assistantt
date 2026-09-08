@@ -30,7 +30,7 @@ function App() {
     const handleMouseMove = (e) => {
       const now = Date.now();
       setMousePos({ x: e.clientX, y: e.clientY });
-      
+
       if (cursorRef.current) {
         cursorRef.current.style.transform = `translate(${e.clientX - 10}px, ${e.clientY - 10}px) scale(${cursorStyle.scale})`;
       }
@@ -54,21 +54,21 @@ function App() {
         const titleRect = titleRef.current.getBoundingClientRect();
         const relX = e.clientX - titleRect.left;
         const relY = e.clientY - titleRect.top;
-        
+
         const children = titleRef.current.querySelectorAll('span');
         const newHovered = {};
-        
+
         children.forEach((child, idx) => {
           const rect = child.getBoundingClientRect();
-          const isHovering = 
+          const isHovering =
             e.clientX >= rect.left && e.clientX <= rect.right &&
             e.clientY >= rect.top && e.clientY <= rect.bottom;
-          
+
           if (isHovering) {
             newHovered[idx] = true;
           }
         });
-        
+
         setHoveredLetters(newHovered);
       }
     };
@@ -119,7 +119,7 @@ function App() {
       const data = await uploadMeeting(file, userName, (progressMsg) => {
         setProgress(progressMsg);
       });
-      
+
       setResult(data);
       setProgress('Complete!');
     } catch (err) {
@@ -191,17 +191,16 @@ function App() {
                 {'AI Meeting Assistant'.split('').map((letter, idx) => (
                   <span
                     key={idx}
-                    className={`inline-block transition-all duration-200 ${
-                      hoveredLetters[idx] 
-                        ? 'scale-125 text-yellow-300 drop-shadow-lg' 
-                        : 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400'
-                    }`}
+                    className={`inline-block transition-all duration-200 ${hoveredLetters[idx]
+                      ? 'scale-125 text-yellow-300 drop-shadow-lg'
+                      : 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400'
+                      }`}
                     style={{
-                      textShadow: hoveredLetters[idx] 
-                        ? '0 0 20px rgba(253, 224, 71, 0.8), 0 0 40px rgba(59, 130, 246, 0.6)' 
+                      textShadow: hoveredLetters[idx]
+                        ? '0 0 20px rgba(253, 224, 71, 0.8), 0 0 40px rgba(59, 130, 246, 0.6)'
                         : 'none',
-                      filter: hoveredLetters[idx] 
-                        ? 'drop-shadow(0 0 10px #ffd700) drop-shadow(0 0 20px #00ffff)' 
+                      filter: hoveredLetters[idx]
+                        ? 'drop-shadow(0 0 10px #ffd700) drop-shadow(0 0 20px #00ffff)'
                         : 'none'
                     }}
                   >
@@ -236,7 +235,7 @@ function App() {
               userName={userName}
               onUserNameChange={setUserName}
             />
-            
+
             {processing && (
               <div className="mt-8 glassmorphism rounded-2xl p-8 glow-effect">
                 <div className="flex items-center gap-4 mb-6">
@@ -301,6 +300,26 @@ function App() {
             </div>
           </div>
         )}
+      </div>
+
+      {/* Floating Portfolio Link (Top Right) */}
+      <div className="fixed top-6 right-6 z-50">
+        <a
+          href="https://shashanks-portfolio-theta.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex items-center gap-3 px-5 py-2 rounded-full bg-slate-800/80 border border-purple-500/30 hover:border-cyan-400/50 hover:bg-slate-700/80 transition-all duration-300 backdrop-blur-sm shadow-xl"
+          onMouseEnter={(e) => setCursorStyle(prev => ({ ...prev, scale: 1.5 }))}
+          onMouseLeave={(e) => setCursorStyle(prev => ({ ...prev, scale: 1 }))}
+        >
+          <div className="w-7 h-7 rounded-full bg-gradient-to-br from-cyan-400 to-purple-500 flex items-center justify-center font-bold text-white shadow-lg group-hover:scale-110 transition-transform">
+            S
+          </div>
+          <div className="flex flex-col">
+            <span className="text-[10px] text-purple-300/80 font-semibold uppercase tracking-wider leading-tight">Created By</span>
+            <span className="text-xs text-white font-bold tracking-wide group-hover:text-cyan-300 transition-colors">Sai Shashank</span>
+          </div>
+        </a>
       </div>
     </div>
   );
