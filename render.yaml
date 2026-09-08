@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ai-meeting-assistant-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    envVars:
+      - key: HF_TOKEN
+        sync: false
+      - key: WHISPER_MODEL
+        value: base
+      - key: WHISPER_DEVICE
+        value: cpu
+      - key: USE_ONNX
+        value: "true"
+      - key: ALLOWED_ORIGINS
+        sync: false
+    plan: free
