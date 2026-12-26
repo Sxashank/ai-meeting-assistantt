@@ -1,6 +1,28 @@
-import { actionItems, joinSentences, summarize } from './analyze';
+import { decisions, jobs, joinSentences, summarize } from './analyze';
 const RATE = 16000, MAX_MINUTES = 60;
-let worker;
+let worker, current = null, captions = null;
+function listener() {
+  if (worker) return worker;
+  worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+  const fail = m => { worker?.terminate(); worker = null; const c = current; current = null; c?.reject(new Error(m)); };
+  worker.onerror = e => { e.preventDefault(); fail('Speech recognition could not start in this browser. Try a recent Chrome, Edge or Firefox.'); };
+  worker.onmessage = ({ data: d }) => {
+    if (d.type === 'live') return captions?.text(d.text);
+    if (d.type === 'warm') return captions?.ready();
+    if (d.type === 'error' && d.job !== 'notes') return captions?.off();
+    const say = current?.say; if (d.type === 'model') { const t = `Getting the speech models, first time only (${Math.round(d.loaded / 1e6)} of ${Math.round(d.total / 1e6)} MB)`; return say ? say(t, d.loaded / d.total) : captions?.loading(d.loaded / d.total); }
+    if (d.type === 'listening') say?.('Listening to the recording', d.done); else if (d.type === 'voices') say?.('Working out who spoke', d.done);
+    else if (d.type === 'error') fail(/fetch|network/i.test(d.message) ? 'The speech model could not be downloaded. Check your connection and try again.' : `Transcription failed: ${d.message}`);
+    else if (d.type === 'done') { const c = current; current = null; c?.resolve(d.segments); }
+  };
+  return worker;
+}
+/** Rough captions while recording. Pieces are skipped if the computer can't keep up; the final notes use the whole recording. */
+export function liveCaptions(on) {
+  let waiting = 0, dead = false, up = false; captions = { ready: () => { up = true; on({ ready: true }); }, loading: part => on({ loading: part }), text: text => { waiting--; if (!dead && text) on({ text }); }, off: () => { dead = true; on({ off: true }); } };
+  listener().postMessage({ type: 'warm' });
+  return { push(audio) { if (dead || !up || waiting > 1) return; waiting++; listener().postMessage({ type: 'live', audio }, [audio.buffer]); }, stop() { dead = true; captions = null; } };
+}
 
 async function decode(file) {
   const bytes = await file.arrayBuffer(), ctx = new OfflineAudioContext(1, 1, RATE);
@@ -14,18 +36,7 @@ async function decode(file) {
 export async function processLocally(file, userName, onProgress) {
   onProgress('Reading the recording');
   const { audio, duration, peaks } = await decode(file);
-  worker ||= new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
-  const pieces = await new Promise((resolve, reject) => {
-    const fail = m => { worker.terminate(); worker = null; reject(new Error(m)); };
-    worker.onerror = e => { e.preventDefault(); fail('Speech recognition could not start in this browser. Try a recent Chrome, Edge or Firefox.'); };
-    worker.onmessage = ({ data: d }) => {
-      if (d.type === 'model') onProgress(`Getting the speech model, first time only (${Math.round(d.loaded / 1e6)} of ${Math.round(d.total / 1e6)} MB)`, d.loaded / d.total);
-      else if (d.type === 'listening') onProgress('Listening to the recording', d.done);
-      else if (d.type === 'error') fail(/fetch|network/i.test(d.message) ? 'The speech model could not be downloaded. Check your connection and try again.' : `Transcription failed: ${d.message}`);
-      else resolve(d.segments);
-    };
-    worker.postMessage({ audio, rate: RATE }, [audio.buffer]);
-  });
+  const pieces = await new Promise((resolve, reject) => { current = { resolve, reject, say: onProgress }; listener().postMessage({ type: 'notes', audio }, [audio.buffer]); });
   const segments = joinSentences(pieces), text = segments.map(s => s.text).join(' '); if (!text) throw new Error('No speech was found in that recording.');
-  return { filename: file.name, duration: Math.max(1, Math.round(duration * 10) / 10), peaks, transcription: { full_text: text, segments, language: 'English' }, summary: summarize(text), action_items: actionItems(text) };
+  return { filename: file.name, duration: Math.max(1, Math.round(duration * 10) / 10), peaks, transcription: { full_text: text, segments, language: 'English' }, summary: summarize(text), action_items: jobs(segments), decisions: decisions(segments) };
 }

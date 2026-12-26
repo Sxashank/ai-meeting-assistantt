@@ -25,19 +25,26 @@ function assignee(s) {
   return name || s.match(/\bthe (team|designer|developer|manager|lead|engineer)\b/i)?.[0].replace(/^the/i, 'The') || null;
 }
 
-export function actionItems(text) {
+const SELF = /\bI(?:['’]ll| will| need to| have to| must|['’]m going to| am going to)\b/;
+export function actionItems(text, speaker = null) {
   const items = [];
   for (const s of sentences(text).flatMap(split)) {
     if (!VERBS.test(s) || /\b(meeting|call) will be\b/i.test(s)) continue;
-    const who = assignee(s), when = DATES.map(d => s.match(d)?.[0]).find(Boolean), words = s.split(' ').length;
-    const confidence = .3 + (who ? .3 : 0) + (when ? .2 : 0) + (words >= 5 && words <= 30 ? .2 : 0);
+    const self = speaker != null && SELF.test(s) && !/\bI (?:will )?(?:think|guess|hope|believe)\b/.test(s), who = self ? null : assignee(s), when = DATES.map(d => s.match(d)?.[0]).find(Boolean), words = s.split(' ').length;
+    const confidence = .3 + (who || self ? .3 : 0) + (when ? .2 : 0) + (words >= 5 && words <= 30 ? .2 : 0);
     if (confidence < .6) continue;
     const task = capital(s.replace(/^(so|well|um|uh|okay|ok|alright|sure|great),?\s+/i, '').replace(/^[A-Z][a-z]+,\s*/, '').replace(/^(can|could|would|will) you\s+/i, '').trim());
-    items.push({ task, assignee: who || 'Unassigned', deadline: when ? when.replace(/\b[a-z]/g, c => c.toUpperCase()) : 'No deadline specified', priority: PRIORITY.high.test(s) ? 'high' : PRIORITY.low.test(s) ? 'low' : 'medium', context: s, confidence: Math.round(confidence * 100) / 100 });
+    items.push({ task, assignee: who || 'Unassigned', deadline: when ? when.replace(/\b[a-z]/g, c => c.toUpperCase()) : 'No deadline specified', priority: PRIORITY.high.test(s) ? 'high' : PRIORITY.low.test(s) ? 'low' : 'medium', context: s, ...(self ? { speaker } : {}), confidence: Math.round(confidence * 100) / 100 });
   }
   const rank = { high: 0, medium: 1, low: 2 };
   return items.sort((a, b) => rank[a.priority] - rank[b.priority]);
 }
+
+/** Tasks from a labelled transcript: "I will" belongs to whoever is speaking. */
+export function jobs(segments) { const rank = { high: 0, medium: 1, low: 2 }; return segments.flatMap(s => actionItems(s.text, s.speaker)).sort((a, b) => rank[a.priority] - rank[b.priority]); }
+const DECIDED = /\b(?:we(?:['’]ve| have)? (?:all )?(?:decided|agreed)|(?:it['’]s|that['’]s|it is) (?:decided|agreed)|let['’]s go with|we(?:['’]ll| will) go with|the decision is|final decision)\b/i;
+/** Lines where the group settled something, quoted as said. */
+export const decisions = segments => segments.flatMap(g => sentences(g.text).filter(s => DECIDED.test(s) && !/\?$/.test(s)).map(text => ({ text, speaker: g.speaker ?? null })));
 
 const COMMON = new Set("a an and are as at be been but by can do for from had has have he her his i if in is it its let's me my no not of on or our she so than that the their them then there these they this to up us was we were what when which who will with would you your i'll we'll please thanks team everyone".split(' '));
 /** Picks the most informative sentences and keeps them in order. Nothing is reworded. */
@@ -66,6 +73,6 @@ export function trackMentions(username, text) {
 /** Whisper cuts lines mid-sentence. Join them up again so each line reads whole. */
 export function joinSentences(pieces) {
   const out = [];
-  for (const p of pieces) { const last = out.at(-1); if (last && !/[.!?]["')]?$/.test(last.text) && p.start - last.end < 3 && last.text.length < 400) { last.text += ' ' + p.text; last.end = p.end; } else out.push({ ...p }); }
+  for (const p of pieces) { const last = out.at(-1); if (last && last.speaker === p.speaker && !/[.!?]["')]?$/.test(last.text) && p.start - last.end < 3 && last.text.length < 400) { last.text += ' ' + p.text; last.end = p.end; } else out.push({ ...p }); }
   return out;
 }

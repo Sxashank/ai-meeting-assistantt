@@ -135,3 +135,14 @@ main{padding-top:30px}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:#0b343af2}}
 *{scrollbar-width:thin;scrollbar-color:#ffffff66 transparent}
 @media(max-width:640px){.bar .logo,.bar .ghost{white-space:nowrap;font-size:16px}.bar .ghost{padding-inline:12px}}
+:root{--v0:#ffc46b;--v1:#7fe3cf;--v2:#ff9b86;--v3:#a9c8ff;--v4:#e7b4ff;--v5:#d8ec7c}
+.voices{padding:16px 20px;display:grid;gap:12px}
+.share{display:flex;gap:3px;height:12px}.share i{flex-basis:0;border-radius:6px;min-width:6px}
+.voices ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}
+.voices li{display:flex;align-items:center;gap:9px}.voices li i{width:14px;height:14px;border-radius:50%;flex:none}
+.voices input{width:8.5em;min-height:44px;padding:4px 8px;background:none;border:0;border-bottom:2px solid #ffffff59;color:inherit;font:inherit;font-weight:600}
+.voices input::placeholder{color:#fff;opacity:.85}
+.who{display:block;font-weight:700}
+.decided{display:flex;align-items:center;gap:9px;margin:26px 0 10px;font-size:21px}
+.captions{min-height:4.4em;max-width:32em;font-size:19px;line-height:1.45;text-wrap:pretty;margin:0}
+.captions span:not(:last-child){opacity:.62}

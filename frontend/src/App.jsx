@@ -36,7 +36,7 @@ export default function App() {
       <main>
         {meeting ? <Results key={meeting.id} meeting={meeting} audio={audio?.id === meeting.id ? audio.url : null} onChange={change} setLevel={setLevel} /> : (
           <div className="home">
-            <div className="intro"><h1>Talk now. Read it later.</h1><p>Record or upload a meeting and get a summary, a to-do list and a transcript you can search.</p></div>
+            <div className="intro"><h1>Talk now. Read it later.</h1><p>Record or upload a meeting and see who said what, what was decided, and who promised to do it.</p></div>
             <div className="side">
               {busy ? (
                 <section className="glass capture" aria-label="Progress">
