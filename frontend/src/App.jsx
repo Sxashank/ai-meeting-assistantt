@@ -50,7 +50,7 @@ export default function App() {
           </div>
         )}
       </main>
-      <footer><a href="https://shashanks-portfolio-theta.vercel.app/">Made by Sai Shashank</a></footer>
+      <footer><a href="https://sai-shashank-phi.vercel.app/">Made by Sai Shashank</a></footer>
     </>
   );
 }
